@@ -63,6 +63,17 @@
 - 仓库根 `.env.example` 只列变量名（无值），本地开发可复制为 `.env.local`（已被 `.gitignore` 忽略）。
 - 若 giscus 暂不配置：评论区不显示、页面不报错，可上线后再补配（改 Vercel 环境变量后 Redeploy 生效）。
 
+**Vercel 控制台操作步骤（2026-12-31 实机界面）**：
+
+1. 进入 **Environment Variables** 页面，上方标签有 `Projects | Shared | CI`——**选 `Projects` 标签并选中 blog 项目**；若停在 `Shared`（团队作用域），保存后还要手动 `Link to Projects` 才会作用到项目（容易漏）。
+2. 点右上角 **Add Environment Variable**：
+   - **Type 选 `Config`，不要选 `Secret`**（本项目全是 `NEXT_PUBLIC_*` 公开值；选 Secret 保存后不可查看，无法自查与排查）。
+   - **Key 输入框可直接粘贴整块 `.env` 内容**（弹窗底部提示 "or paste .env contents in Key input"），Vercel 会自动拆成多个变量并填好 Value；不生效就点 **+ Add new variable** 逐行加。
+   - **Environments 保持 `Production and Preview`**；Note / Link to Projects / Link to CI 留空。
+   - 点 **Save**。
+3. **必须 Redeploy**：`NEXT_PUBLIC_*` 是构建时内联进前端产物的，改环境变量不会让现有部署自动更新 → **Deployments → 最新部署右侧 `⋯` → Redeploy**。
+4. 验证：打开文章页 → 滚到底部应出现评论区 → 首次会弹 GitHub OAuth 授权窗（正常）→ 发一条评论 → 仓库 Discussions 生成对应讨论 → AC-BLOG-13-2 通过。
+
 ## 三、SQL 变更
 
 无（无数据库）。
