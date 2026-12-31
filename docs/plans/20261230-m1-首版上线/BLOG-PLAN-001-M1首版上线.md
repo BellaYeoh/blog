@@ -301,7 +301,7 @@
 | AC-BLOG-10-2 | TC-M05-02 | `projects-view.test.tsx`（新条目渲染）+ 改 `data/projects.ts` 后重建验证 | 组件/构建后验证 | M05 | ✅ |
 | AC-BLOG-10-3 | TC-M05-03 | `projects-view.test.tsx`（空状态）+ `verify-site` V-10 | 组件/集成 | M05 | ✅ |
 | AC-BLOG-13-1 | TC-M06-01 | `tests/component/giscus-comments.test.tsx`（完整配置渲染 Giscus） | 组件 | M06 | ✅ |
-| AC-BLOG-13-2 | TC-M06-02 | 部署后人工验证（GitHub 登录后在评论区发表评论） | 不可测层（人工） | M06 | ⬜ 待部署后验证 |
+| AC-BLOG-13-2 | TC-M06-02 | 部署后人工验证（GitHub 登录后在评论区发表评论） | 不可测层（人工） | M06 | ⬜ 待验证（仓库已 Public、Discussions 已启用；待装 giscus App + 配 4 个变量后验证） |
 | AC-BLOG-13-3 | TC-M06-03 | `giscus-comments.test.tsx`（缺配置 null）+ `verify-site` V-13 | 组件/集成 | M06 | ✅ |
 | AC-BLOG-14-1 | TC-M08-01 | 部署说明 §五 步骤 1~3（push → Vercel 自动构建 → 线上访问） | 部署后验证 | M08 | ✅（2026-12-31 线上实测：push `c7c541e` 后线上首页/详情页可访问且内容对应该提交） |
 | AC-BLOG-14-2 | TC-M08-02 | 部署说明 §五 步骤 4（坏提交 → 部署失败 → 线上仍旧版） | 部署后验证 | M08 | ⬜ 待验证（需推送一次含构建错误的提交再 revert，等用户授权） |
