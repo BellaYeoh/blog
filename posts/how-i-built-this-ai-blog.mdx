@@ -1,0 +1,61 @@
+---
+title: "我是如何用 Next.js + Vercel AI SDK + GitHub 搭建这个 AI 博客的"
+date: "2026-12-30"
+tags: ["深度技术复盘"]
+summary: "从空仓库到上线：Next.js App Router + MDX 内容源 + GitHub → Vercel 自动部署的搭建复盘，以及为什么首版先不接 AI。"
+---
+
+做独立博客这件事，我拖了很久。与其继续在各个平台之间搬来搬去，不如自己搭一个**完全可控**的站点：文章用 Markdown/MDX 写在仓库里，`git push` 之后自动上线。
+
+这篇文章记录这个博客从 0 到 1 的搭建过程，包括技术选型、踩过的坑，以及一个反直觉的决定——**第一版先把 AI 能力放下**。
+
+<div className="mt-6" />
+
+## 为什么是 Next.js + MDX
+
+选型时我对比过三种方案：直接用 Markdown 静态生成器、套一个现成的博客模板、从零用 Next.js 搭。
+
+![博客搭建架构示意：MDX 文章 → Next.js 构建 → GitHub → Vercel](/images/blog-cover.svg)
+
+最后选了从零搭 **Next.js（App Router）+ Tailwind CSS + MDX**：
+
+| 层 | 选型 | 原因 |
+| --- | --- | --- |
+| 内容 | 仓库内 `posts/` 的 `.md` / `.mdx` | 纯文本、可版本管理，不依赖任何后台 |
+| 渲染 | `next-mdx-remote` + `remark-gfm` | 支持 Markdown 表格、代码块和自定义组件 |
+| 部署 | GitHub → Vercel | 推送即上线，无需手工发布步骤 |
+
+### 内容层怎么读
+
+核心逻辑就是读取 `posts/` 目录、解析 frontmatter、按日期倒序返回。校验做得很严格：标题或日期缺失时直接让构建失败，而不是悄悄跳过。
+
+```ts
+// lib/posts.ts（节选）
+const { data, content } = matter(raw);
+if (!data.title) throw new Error(`Invalid frontmatter in ${fileName}: missing required field "title"`);
+return { slug: fileName.replace(/\.(md|mdx)$/i, ""), title, date, tags, content };
+```
+
+<Callout type="tip" title="一条经验">
+把内容校验放在构建阶段：错误信息里带上文件名和缺失字段名，坏数据就不会混进线上。
+</Callout>
+
+## AI 功能为什么暂缓
+
+AI 问答、摘要、全站检索听起来很酷，但部署上线意味着模型 API 会被**所有访客**调用，存在被恶意刷量的风险（成本不可控）。
+
+所以第一版先做好基础阅读体验：首页、文章详情、标签、Projects、Services、文章末尾 CTA 和评论区（giscus）。等防滥用方案（限流、配额、登录后可用等）想清楚后，再单独评估 AI 能力。
+
+## 部署上线
+
+1. 代码推送到 GitHub 仓库的 `main` 分支；
+2. Vercel 导入仓库，配置 `NEXT_PUBLIC_SITE_URL` 环境变量；
+3. 在 Vercel 里绑定自定义域名，按提示配置 DNS 解析，等待 HTTPS 证书自动签发。
+
+## 下一步
+
+- 把站点文案、项目清单和服务清单换成真实内容；
+- 配置 giscus，打开文章评论区；
+- 持续输出一手实操笔记和深度复盘。
+
+> 写下来，才算真的学会。
