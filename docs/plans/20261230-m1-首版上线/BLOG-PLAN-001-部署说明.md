@@ -1,6 +1,6 @@
-# 部署说明 · BLOG-PLAN-001 · 2026-12-30
+# 部署说明 · BLOG-PLAN-001 · 2026-12-30（2026-12-31 修订）
 
-> 适用基线：2026-12-31（站点已上线：`https://blog-beta-ten-2gq7ipyfl6.vercel.app`；M01~M07 本机验证全绿；已撤除商业相关内容（LTP-001 v1.4）；REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（LTP-001 v1.5）；代码已推送 GitHub `main`，首个提交 `387cb1b`，最新 `c7c541e`）
+> 适用基线：2026-12-31（站点已上线：`https://blog-beta-ten-2gq7ipyfl6.vercel.app`；M01~M07 本机验证全绿；已撤除商业相关内容（LTP-001 v1.4）；REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（LTP-001 v1.5）；代码已推送 GitHub `main`，首个提交 `387cb1b`，最新 `c7c541e`；**giscus App 已安装，待取 `categoryId`**）
 > 代码仓库与提交：GitHub `https://github.com/BellaYeoh/blog.git`（`main` 分支，首个提交 `387cb1b`）；本地 `/Users/bellayeoh/Documents/study/blog` 已 git init 并关联 `origin`
 > 关联：[BLOG-PLAN-001 v1.3](./BLOG-PLAN-001-M1首版上线.md) · [BLOG-LTP-001 v1.5](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md)
 > 角色：Ops 上线准备（M08）；按专家卡边界，以下线上操作均由**用户执行或授权**，Ops 只给步骤与验证口径。
@@ -17,21 +17,28 @@
 | U2 | 自定义域名（**可选，M1 不需要**） | **默认走 Vercel 默认域名**：Vercel 会分配 `https://<project>.vercel.app`（自动 HTTPS），据此验收 REQ-BLOG-17（2026-12-31 用户确认方案 A）。以后想换自有域名再补：Vercel **Settings → Domains** 添加 → 按 Vercel 提示在 DNS 服务商加解析（根域名通常 A、www 通常 CNAME，**以控制台给出的值为准**）→ 把 `NEXT_PUBLIC_SITE_URL` 改成新域名并 Redeploy | REQ-17 HTTPS | ⬜ 可选（默认域名即可上线） |
 | U3 | Vercel 账号侧 | 在 Vercel 控制台 **Add New → Project** 导入 U1 的 GitHub 仓库（Framework 自动识别 Next.js；Root Directory 保持仓库根；Build Command `npm run build`）。完成后告诉我项目地址（`https://<项目>.vercel.app`） | REQ-14 自动部署 | ⬜ 待提供 |
 | U4 | Vercel 环境变量 | 在 Vercel 项目 **Settings → Environment Variables** 配置 §二 的变量（Production 环境）：建议填 `NEXT_PUBLIC_SITE_URL=https://<项目>.vercel.app`（不填也会自动回退到 Vercel 默认域名，代码已内置 `VERCEL_PROJECT_PRODUCTION_URL` 兜底）；要开评论区再配 4 个 giscus 变量。**不要把密钥值发在聊天里**，直接填在 Vercel 控制台即可 | REQ-05 / REQ-13 / REQ-17 | ⬜ 待配置 |
-| U5 | giscus（可选，评论区） | **已完成**：仓库已转 public ✅、Discussions 已启用 ✅（2026-12-31 实测 `has_discussions: true`，GitHub 自动带默认分类 General / Announcements / Q&A / Ideas / Polls / Show and tell，建议直接用 **General**）。**剩余 3 步**：① 打开 **https://github.com/apps/giscus** → 右上角 **Install App**（登录后才有按钮）→ Account 选 `BellaYeoh` → Repository access 选 **Only select repositories** 并勾选 `blog` → Install（权限：Discussions 读写 + Metadata 读取，正常默认即可）。注意：仓库 Settings → Integrations → GitHub Apps 那一页**只显示已安装的 App**（你看到的 Vercel 就是已装的），新 App 必须从应用自己的页面安装；且**先装 App，giscus.app 的仓库下拉里才会出现 BellaYeoh/blog**；② 取 `data-category-id`（方法见本节下方）；③ 在 Vercel 填 4 个变量并 Redeploy。已知取值：`NEXT_PUBLIC_GISCUS_REPO=BellaYeoh/blog`、`NEXT_PUBLIC_GISCUS_REPO_ID=R_kgDOWokOAA`（已查得）、`NEXT_PUBLIC_GISCUS_CATEGORY=General`、`NEXT_PUBLIC_GISCUS_CATEGORY_ID=<待取>` | REQ-13 评论区 | ⬜ 待装 App + 配变量 |
+| U5 | giscus（可选，评论区） | **已完成**：仓库已转 public ✅、Discussions 已启用 ✅（2026-12-31 实测 `has_discussions: true`，默认分类 General / Announcements / Q&A / Ideas / Polls / Show and tell，直接用 **General**）、**giscus App 已安装到 `BellaYeoh/blog`** ✅（2026-12-31 用户确认）。**剩余 2 步**：① 取 `data-category-id`（方法见本节下方，⚠️ 别再用 `https://giscus.app/?…` 预填链接，参数会被重定向吞掉）；② 在 Vercel 填 4 个变量并 Redeploy。已知取值：`NEXT_PUBLIC_GISCUS_REPO=BellaYeoh/blog`、`NEXT_PUBLIC_GISCUS_REPO_ID=R_kgDOWokOAA`（已查得）、`NEXT_PUBLIC_GISCUS_CATEGORY=General`、`NEXT_PUBLIC_GISCUS_CATEGORY_ID=<待取>` | REQ-13 评论区 | 🔄 待取 categoryId + 配变量 |
 | U6 | 站点素材（C-05） | 站点名、作者名、项目清单（名称、简介、Demo/仓库链接、技术要点）、是否修改占位文案（商业相关内容已撤除：无 Services / Hire Me 与文章 CTA，REQ-BLOG-11/12 作废） | data/*.ts 文案 · REQ-10 | ⬜ 待提供（缺省用占位） |
 | U7 | 首发文确认 | Dev 已起草《我是如何用 Next.js + Vercel AI SDK + GitHub 搭建这个 AI 博客的》初稿（`posts/how-i-built-this-ai-blog.mdx`），发布前请确认是否修订 | REQ-18 | ⬜ 待确认 |
 
 > **2026-12-31 变更**：站点已撤除 Services / Hire Me 与文章末尾 CTA（REQ-BLOG-11/12 作废，见 `BLOG-LTP-001` v1.4）；`/services` 返回 404；`data/services.ts` 与 `data/cta.ts` 已删除，站点配置仅剩 `data/site.ts`、`data/projects.ts`。项目清单为空时 `/projects` 显示「暂无项目」（可保持为空）。
 
-**取 `data-category-id`（categoryId）的两种方法**（REST 不暴露仓库讨论分类列表，需用下面任一方式）：
+**取 `data-category-id`（categoryId）的两种方法**（2026-12-31 实测：GitHub REST 不暴露仓库讨论分类列表，`GET /repos/{owner}/{repo}/discussions/categories` → 404；`GET /discussions` → 200 但空数组；只有 GraphQL 能拿到分类 ID）：
 
-1. **giscus.app（最省事，30 秒）**：打开 <https://giscus.app?repo=BellaYeoh/blog&repoId=R_kgDOWokOAA&category=General&mapping=pathname&reactionsEnabled=1&emitMetadata=0&inputPosition=top&theme=preferred&lang=zh-CN&loading=lazy>，用 GitHub 账号登录后在下拉里选分类，页面生成的 `<script>` 里复制 `data-category-id`。
+1. **giscus.app 页面（最省事，30 秒）**：
+   - 打开 **https://giscus.app/zh-CN**（**不要**用 `https://giscus.app/?repo=...` 形式）。
+     > ⚠️ 已知问题（2026-12-31 用户实测）：`giscus.app/?` 带查询参数访问会先做多语言协商并 **302 到 `https://giscus.app/zh-CN`，参数被全部丢弃**；`/zh-CN` 带参访问实测 200、不重定向。
+   - 点「使用 GitHub 登录」（OAuth 授权）→ 登录后仓库下拉选 **`BellaYeoh/blog`**（装过 giscus App 才会出现）→ 分类下拉选 **`General`**。
+   - 页面下方生成的 `<script>` 里复制 `data-category-id="DIC_…"`（同时可核对 `data-repo` / `data-repo-id` / `data-category` 三个值）。
 2. **GitHub GraphQL（在你自己的终端跑，token 不外传、不进聊天）**：
    ```bash
    read -s GH_TOKEN && curl -s -H "Authorization: bearer $GH_TOKEN" https://api.github.com/graphql \
      -d '{"query":"query{repository(owner:\"BellaYeoh\",name:\"blog\"){discussionCategories(first:10){nodes{id name slug}}}}"}' | python3 -m json.tool
    ```
    输出里 `nodes[]` 的 `id`（形如 `DIC_kwDO…`）就是 categoryId，`name` 是分类名。
+   > token 需 `public_repo`（或 `repo`）scope；fine-grained token 勾选 **Discussions: Read** 即可。在 <https://github.com/settings/tokens> 新建。
+
+> 拿到 `DIC_…` 后，在 Vercel **Settings → Environment Variables**（Production）填 4 个变量 → **Redeploy** → 打开文章页发一条评论即可验证 AC-BLOG-13-2（评论区出现该评论 + 仓库 Discussions 生成对应讨论）。
 
 ---
 
