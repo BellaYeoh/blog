@@ -1,12 +1,12 @@
 # BLOG-PLAN-001 · M1 首版上线
 
 > 编号：BLOG-PLAN-001（永不复用）
-> 版本：v1.3（2026-12-31）
+> 版本：v1.4（2026-12-31）
 > 状态：🔄 执行中
 > 性质：实施计划
 > 来源：`BLOG-LTP-001` v1.3 §四 里程碑 M1（2026-12-30 用户「确认，按 v1.2 立项开工」已确认）
 > 前置：C-05 站点素材（缺失先用占位，不阻塞开发）；上线（M08）需用户提供 Vercel 项目配置（GitHub 仓库已就绪；自定义域名非必需，默认用 Vercel 默认域名）——见 [部署说明](./BLOG-PLAN-001-部署说明.md) §〇（U1~U7）
-> 规格基线：`BLOG-LTP-001` v1.5 §二（REQ-BLOG-01~06、10、13~18；AC-BLOG-01-1~3、02-1~2、03-1~3、04-1~3、05-1~3、06-1~2、10-1~3、13-1~3、14-1~2、15-1~3、16-1~2、17-1~2、18-1）
+> 规格基线：`BLOG-LTP-001` v1.6 §二（REQ-BLOG-01~06、10、13~18；AC-BLOG-01-1~3、02-1~2、03-1~3、04-1~3、05-1~3、06-1~2、10-1~3、13-1~3、14-1~2、15-1~3、16-1~2、17-1~2、18-1）
 > 验证环境：Node v24.14.0 + npm 11.9.0（本机）；Vitest 5.1.2（jsdom 组件 / node 单元）· `next build` + `next start` 集成校验（`scripts/verify-site.mjs`）· Playwright 1.66.1（chromium 1260）响应式校验（`scripts/e2e-responsive.mjs`）；部署后验证归口 Ops
 > 关联文档：[BLOG-LTP-001](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md) · [部署说明](./BLOG-PLAN-001-部署说明.md) · [工作流台账](../../工作流台账.md) · [任务台账](../../任务台账.md)
 
@@ -21,6 +21,7 @@
 - **2026-12-31 批次 A（M01~M07）完成本机实现与验证**：`npm test` 9 文件 29 用例通过 · `npm run build` 退出码 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 退出码 0 · `npm run dev` 首页 HTTP 200；M08 待用户提供配置（清单见部署说明 §〇 U1~U7）。
 - **2026-12-31 v1.2（规格同步 LTP-001 v1.4）**：按用户决定去掉商业相关内容（Services / Hire Me 与文章末尾 CTA，REQ-BLOG-11/12 作废），M05 缩减为 Projects 栏目；删除相关页面 / 组件 / 数据 / 测试，复跑全绿（`npm test` 7 文件 25 用例 · `npm run build` 0 · `npm run test:site` 15/15（V-11 改为 `/services` 404、V-12 改为无商业 CTA）· `npm run test:e2e` 6/6 · `npm run lint` 0）。
 - **2026-12-31 v1.3（规格同步 LTP-001 v1.5）**：按用户确认，REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（自有域名非必需）；`data/site.ts` 的站点 URL 增加 `VERCEL_PROJECT_PRODUCTION_URL` 兜底（默认域名上线时 sitemap / og:url 不再指向 localhost），新增单测 TC-M01-06；复跑全绿（`npm test` 8 文件 29 用例 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0）。
+- **2026-12-31 v1.4（规格同步 LTP-001 v1.6）**：站点已上线 Vercel 默认域名 `blog-beta-ten-2gq7ipyfl6.vercel.app`——线上验证：首页 200 且导航为「首页 / 标签 / 项目」、`og:url` 与 `/sitemap.xml` 均指向默认域名（默认域名兜底生效）、线上内容对应最新提交 `c7c541e` → **AC-14-1 ✅、AC-17-1 ✅**；AC-14-2 / AC-17-2 / AC-13-2 仍待验。
 
 ## 一、背景与现状实测
 
@@ -143,7 +144,7 @@
 | M05 | Projects 栏目（配置化） | REQ-10；AC-10-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 复测；v1.2 撤除 Services / CTA） |
 | M06 | giscus 评论区 | REQ-13；AC-13-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（本机可测项；AC-13-2 待部署后验证） |
 | M07 | 首发文章 | REQ-18；AC-18-1 | dev → qa → pm | M02 | `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
-| M08 | 上线：自动部署与 HTTPS（Vercel 默认域名） | REQ-14、17；AC-14-1~2、17-1~2 | ops → pm | M01~M07 + 用户提供 Vercel 项目配置 | 部署后验证（见部署说明 §五） | ⬜ 待启动（等用户配置） |
+| M08 | 上线：自动部署与 HTTPS（Vercel 默认域名） | REQ-14、17；AC-14-1~2、17-1~2 | ops → pm | M01~M07 + 用户提供 Vercel 项目配置 | 部署后验证（见部署说明 §五） | 🔄 进行中（已上线；AC-14-1 / 17-1 已验，AC-14-2 / 17-2 / 13-2 待验） |
 
 ### M01 · 工程初始化与测试基线
 
@@ -262,7 +263,7 @@
 | 测试先行 | 部署后验证：push 触发 Vercel 构建成功；构建失败保留旧版；`https://<project>.vercel.app` 返回 200 + 证书有效；`http://` 3xx → https（自有域名后续绑定后同法验收） |
 | 自验命令 | 见部署说明 §五（curl + Vercel 控制台） |
 | 依赖 | M01~M07 + 用户提供：Vercel 项目（GitHub 仓库已就绪）、giscus 配置（可选）；自定义域名非必需 |
-| TDD 记录 | 待用户提供配置后执行 |
+| TDD 记录 | 2026-12-31：用户已在 Vercel 导入仓库并部署 → 线上域名 `https://blog-beta-ten-2gq7ipyfl6.vercel.app`；线上验证：首页 200、导航「首页/标签/项目」、首发文可见、`og:url` 与 `/sitemap.xml` 均指向默认域名（兜底生效）、内容对应最新提交 `c7c541e`（AC-14-1 ✅、AC-17-1 ✅）；剩余：AC-14-2（坏提交保留旧版）、AC-17-2（http→https 3xx）、AC-13-2（giscus 评论发表） |
 | 状态 | ⬜ 待启动（等用户配置） |
 
 ## 五、实施批次与 TDD 循环
@@ -302,15 +303,15 @@
 | AC-BLOG-13-1 | TC-M06-01 | `tests/component/giscus-comments.test.tsx`（完整配置渲染 Giscus） | 组件 | M06 | ✅ |
 | AC-BLOG-13-2 | TC-M06-02 | 部署后人工验证（GitHub 登录后在评论区发表评论） | 不可测层（人工） | M06 | ⬜ 待部署后验证 |
 | AC-BLOG-13-3 | TC-M06-03 | `giscus-comments.test.tsx`（缺配置 null）+ `verify-site` V-13 | 组件/集成 | M06 | ✅ |
-| AC-BLOG-14-1 | TC-M08-01 | 部署说明 §五 步骤 1~3（push → Vercel 自动构建 → 线上访问） | 部署后验证 | M08 | ⬜ 待部署后验证 |
-| AC-BLOG-14-2 | TC-M08-02 | 部署说明 §五 步骤 4（坏提交 → 部署失败 → 线上仍旧版） | 部署后验证 | M08 | ⬜ 待部署后验证 |
+| AC-BLOG-14-1 | TC-M08-01 | 部署说明 §五 步骤 1~3（push → Vercel 自动构建 → 线上访问） | 部署后验证 | M08 | ✅（2026-12-31 线上实测：push `c7c541e` 后线上首页/详情页可访问且内容对应该提交） |
+| AC-BLOG-14-2 | TC-M08-02 | 部署说明 §五 步骤 4（坏提交 → 部署失败 → 线上仍旧版） | 部署后验证 | M08 | ⬜ 待验证（需推送一次含构建错误的提交再 revert，等用户授权） |
 | AC-BLOG-15-1 | TC-M01-01 | `npm install && npm run build` 退出码 0（本机实测） | 构建 | M01 | ✅ |
 | AC-BLOG-15-2 | TC-M01-02 | `npm run dev` 后访问首页 HTTP 200（本机实测） | 开发启动 | M01 | ✅ |
 | AC-BLOG-15-3 | TC-M01-03 | `npm test` 退出码 0、29 条用例通过（9 文件，本机实测） | 单元/组件 | M01 | ✅（2026-12-31 实测） |
 | AC-BLOG-16-1 | TC-M01-04 | `tests/unit/security.test.ts`（密钥扫描 + .gitignore + .env.example） | 单元 | M01 | ✅ |
 | AC-BLOG-16-2 | TC-M01-05 | `verify-site` V-14（页面 HTML 无密钥特征） | 集成 | M01 | ✅ |
-| AC-BLOG-17-1 | TC-M08-03 | 部署说明 §五 步骤 5（`curl -I https://<site-domain>` 200 + 证书有效；M1 用 Vercel 默认域名 `*.vercel.app`） | 部署后验证 | M08 | ⬜ 待部署后验证 |
-| AC-BLOG-17-2 | TC-M08-04 | 部署说明 §五 步骤 6（`curl -I http://<site-domain>` 返回 3xx → https） | 部署后验证 | M08 | ⬜ 待部署后验证 |
+| AC-BLOG-17-1 | TC-M08-03 | 部署说明 §五 步骤 5（`curl -I https://<site-domain>` 200 + 证书有效；M1 用 Vercel 默认域名 `*.vercel.app`） | 部署后验证 | M08 | ✅（2026-12-31 线上实测：HTTPS 取回 200，TLS 握手成功、证书有效） |
+| AC-BLOG-17-2 | TC-M08-04 | 部署说明 §五 步骤 6（`curl -I http://<site-domain>` 返回 3xx → https） | 部署后验证 | M08 | ⬜ 待验证（本机到 `*.vercel.app` 链路超时，无法从本机发起点；待在可达网络执行或浏览器实测） |
 | AC-BLOG-18-1 | TC-M07-01 | `verify-site` V-01（首页含首发文标题 + 「深度技术复盘」标签；详情页可读） | 集成 | M07 | ✅ |
 
 > v1.2 说明：AC-BLOG-11-1/11-2/12-1/12-2 随 REQ-BLOG-11/12 作废删除；`verify-site` 的 V-11/V-12 改为撤除后的回归断言（`/services` 返回 404；详情页不含商业 CTA 与 `/services` 链接）。
@@ -345,3 +346,4 @@
 | v1.1 | 2026-12-31 | 批次 A（M01~M07）完成本机实现与验证：回填 TDD 记录与状态、新增 D10（关闭 cacheComponents，全静态 SSG）、实测结果（`npm test` 29/29 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0 · `npm run dev` 首页 200）；清理脚手架默认素材（`public/*.svg`、默认 `favicon.ico`）并重写 README；修正文件边界清单与「部署说明 §〇」引用；M08 待用户配置 |
 | v1.2 | 2026-12-31 | 规格同步 LTP-001 v1.4：撤除商业相关内容（REQ-BLOG-11 Services / Hire Me、REQ-BLOG-12 文章末尾 CTA 作废）；M05 缩减为 Projects 栏目，规格基线 13 REQ / 32 AC；删除相关路由、配置表、追溯矩阵行（AC-11/12）；V-11/V-12 改为撤除回归断言；新增 D11；实测（`npm test` 25/25 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0）；记录无域名待拍板 P-03 |
 | v1.3 | 2026-12-31 | 规格同步 LTP-001 v1.5：REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（用户确认无自定义域名）；M08 依赖与验证口径改为「Vercel 项目配置」；`data/site.ts` 增加 `VERCEL_PROJECT_PRODUCTION_URL` 兜底 + 单测 TC-M01-06；新增 D12；实测（`npm test` 8 文件 29 用例 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0）；P-03 已确认 |
+| v1.4 | 2026-12-31 | 站点已上线 Vercel 默认域名 `blog-beta-ten-2gq7ipyfl6.vercel.app`：线上验证记录入追溯矩阵（AC-14-1 ✅、AC-17-1 ✅），M08 状态 ⬜ → 🔄 进行中；同步 LTP-001 v1.6 的 REQ 现状刷新 |

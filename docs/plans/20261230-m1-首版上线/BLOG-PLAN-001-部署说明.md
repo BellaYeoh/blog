@@ -1,6 +1,6 @@
 # 部署说明 · BLOG-PLAN-001 · 2026-12-30
 
-> 适用基线：2026-12-31（M01~M07 本机实现与验证已通过：`npm test` 8 文件 29 用例 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6；已撤除商业相关内容（LTP-001 v1.4）；REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（LTP-001 v1.5）；代码已推送 GitHub `main`，首个提交 `387cb1b`）
+> 适用基线：2026-12-31（站点已上线：`https://blog-beta-ten-2gq7ipyfl6.vercel.app`；M01~M07 本机验证全绿；已撤除商业相关内容（LTP-001 v1.4）；REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（LTP-001 v1.5）；代码已推送 GitHub `main`，首个提交 `387cb1b`，最新 `c7c541e`）
 > 代码仓库与提交：GitHub `https://github.com/BellaYeoh/blog.git`（`main` 分支，首个提交 `387cb1b`）；本地 `/Users/bellayeoh/Documents/study/blog` 已 git init 并关联 `origin`
 > 关联：[BLOG-PLAN-001 v1.3](./BLOG-PLAN-001-M1首版上线.md) · [BLOG-LTP-001 v1.5](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md)
 > 角色：Ops 上线准备（M08）；按专家卡边界，以下线上操作均由**用户执行或授权**，Ops 只给步骤与验证口径。
@@ -73,6 +73,16 @@
 | 9. 密钥暴露面 | 浏览器打开文章页 → 查看源码 / 网络请求；或 `curl -sS https://<站点域名>/posts/how-i-built-this-ai-blog \| grep -cE 'sk-[A-Za-z0-9]{20,}'` | 无 API Key 等凭据；计数 `0` | AC-BLOG-16-2 |
 
 > 验证记录格式：日期 / 执行人 / 环境（Vercel Production 或本机）/ 命令 + 实际输出摘要；由 Ops 记录后交 PM 签署 M08。
+
+**上线后验证记录（2026-12-31）**
+
+| AC | 环境 / 方式 | 实际结果 | 判定 |
+|---|---|---|---|
+| AC-BLOG-14-1 自动部署 | Vercel Production（外部链路取回线上 HTML） | push `c7c541e` 后线上首页 200，导航为「首页 / 标签 / 项目」、首发文可见；`og:url` 与 `/sitemap.xml` 均指向 `https://blog-beta-ten-2gq7ipyfl6.vercel.app`（未配 `NEXT_PUBLIC_SITE_URL` 时默认域名兜底生效） | ✅ 通过 |
+| AC-BLOG-17-1 HTTPS | 同上 | HTTPS 请求成功取回 200 页面，TLS 握手与证书校验通过（Vercel 默认域名自动签发证书） | ✅ 通过 |
+| AC-BLOG-17-2 http→https | 本机（`*.vercel.app` 链路超时） | 本机到 Vercel 连接超时（10~75s），无法从本机发起点验证 | ⬜ 待验（换可达网络执行步骤 6） |
+| AC-BLOG-14-2 构建失败保留旧版 | — | 需推送一次含构建错误的提交再 revert | ⬜ 待验（等用户授权推坏提交） |
+| AC-BLOG-13-2 giscus 评论 | — | 仓库已转 Public，但 Discussions 尚未启用（GitHub API 返回 `has_discussions: false`），评论区未配置 | ⬜ 待验（先开启 Discussions + 配 giscus 变量） |
 
 ## 六、回滚预案
 
