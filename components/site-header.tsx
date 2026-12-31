@@ -5,7 +5,6 @@ const navItems = [
   { href: "/", label: "首页" },
   { href: "/tags", label: "标签" },
   { href: "/projects", label: "项目" },
-  { href: "/services", label: "服务" },
 ];
 
 export function SiteHeader() {

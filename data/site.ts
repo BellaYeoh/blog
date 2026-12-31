@@ -8,8 +8,6 @@ export const siteConfig = {
   author: "站长",
   /** 站点描述（占位） */
   description: "记录技术实践、踩坑复盘与独立观点。",
-  /** 联系邮箱（占位） */
-  email: "your-email@example.com",
 } as const;
 
 /**

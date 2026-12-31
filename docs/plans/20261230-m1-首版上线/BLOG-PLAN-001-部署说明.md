@@ -14,12 +14,14 @@
 | # | 事项 | 需要你提供 / 操作的具体内容 | 用于 | 状态 |
 |---|---|---|---|---|
 | U1 | GitHub 仓库 | 一个**公开仓库**（giscus 要求公开；仓库名自定，如 `blog`）。请提供 `owner/repo` 与仓库地址；把本地代码提交并 push 到 `main` 由你发起（或授权后由我执行） | 代码托管 · Vercel 自动部署（REQ-14）· giscus | ⬜ 待提供 |
-| U2 | 自定义域名 | 具体域名（如 `www.example.com`）。在 Vercel 项目 **Settings → Domains** 添加后，按 Vercel 提示到你的 DNS 服务商加解析记录（根域名通常加 A 记录、www 加 CNAME，**以 Vercel 控制台给出的值为准**） | REQ-17 自定义域名 HTTPS | ⬜ 待提供 |
+| U2 | 自定义域名（可选，待拍板） | 具体域名（如 `www.example.com`）。在 Vercel 项目 **Settings → Domains** 添加后，按 Vercel 提示到你的 DNS 服务商加解析记录（根域名通常加 A 记录、www 加 CNAME，**以 Vercel 控制台给出的值为准**）。**用户 2026-12-31 表示暂无自定义域名：可先用 Vercel 默认域名 `https://<project>.vercel.app` 上线（`NEXT_PUBLIC_SITE_URL` 填它），REQ-17 口径待拍板（P-20261231-01）** | REQ-17 自定义域名 HTTPS | ⬜ 待拍板 |
 | U3 | Vercel 账号侧 | 在 Vercel 控制台 **Add New → Project** 导入 U1 的 GitHub 仓库（Framework 自动识别 Next.js；Root Directory 保持仓库根；Build Command `npm run build`）。完成后告诉我项目地址（`https://<项目>.vercel.app`） | REQ-14 自动部署 | ⬜ 待提供 |
 | U4 | Vercel 环境变量 | 在 Vercel 项目 **Settings → Environment Variables** 配置 §二 的变量（Production 环境）：至少 `NEXT_PUBLIC_SITE_URL=https://<你的域名>`；要开评论区再配 4 个 giscus 变量。**不要把密钥值发在聊天里**，直接填在 Vercel 控制台即可 | REQ-05 / REQ-13 / REQ-17 | ⬜ 待配置 |
 | U5 | giscus（可选，评论区） | ① 确认 U1 仓库为 public；② 仓库 **Settings → Features → Discussions** 勾选启用；③ 新建一个 Discussion 分类（如 `Comments`，类型 Announcements）；④ 打开 giscus.app，填入 `owner/repo`，复制生成的 `data-repo-id`、`data-category`、`data-category-id` | REQ-13 评论区 | ⬜ 可选 |
-| U6 | 站点素材（C-05） | 站点名、作者名、联系邮箱、服务清单（可沿用默认 3 项：AI 应用 MVP 开发 / 独立站搭建 / 技术咨询）、项目清单（名称、简介、Demo/仓库链接、技术要点）、是否修改占位文案 | data/*.ts 文案 · REQ-10/11/12 | ⬜ 待提供（缺省用占位） |
+| U6 | 站点素材（C-05） | 站点名、作者名、项目清单（名称、简介、Demo/仓库链接、技术要点）、是否修改占位文案（商业相关内容已撤除：无 Services / Hire Me 与文章 CTA，REQ-BLOG-11/12 作废） | data/*.ts 文案 · REQ-10 | ⬜ 待提供（缺省用占位） |
 | U7 | 首发文确认 | Dev 已起草《我是如何用 Next.js + Vercel AI SDK + GitHub 搭建这个 AI 博客的》初稿（`posts/how-i-built-this-ai-blog.mdx`），发布前请确认是否修订 | REQ-18 | ⬜ 待确认 |
+
+> **2026-12-31 变更**：站点已撤除 Services / Hire Me 与文章末尾 CTA（REQ-BLOG-11/12 作废，见 `BLOG-LTP-001` v1.4）；`/services` 返回 404；`data/services.ts` 与 `data/cta.ts` 已删除，站点配置仅剩 `data/site.ts`、`data/projects.ts`。项目清单为空时 `/projects` 显示「暂无项目」（可保持为空）。
 
 ---
 
@@ -54,7 +56,7 @@
 2. **Vercel**：导入 GitHub 仓库 → 确认 Framework = Next.js、Root Directory = 仓库根 → 在 Settings → Environment Variables 配置 `NEXT_PUBLIC_SITE_URL`（以及可选的 giscus 4 项）→ Deploy。首次部署成功后记下 `https://<项目>.vercel.app`。
 3. **自定义域名**：Settings → Domains 添加域名 → 在 DNS 服务商按 Vercel 提示添加解析 → 等待证书签发（通常数分钟）。
 4. **giscus**（若启用）：按 U5 开启 Discussions 与分类，把 4 个值填入 Vercel 环境变量并 Redeploy。
-5. **素材替换**（若 U6 已提供）：改 `data/site.ts` / `data/projects.ts` / `data/services.ts` / `data/cta.ts` → push（自动重新部署）。
+5. **素材替换**（若 U6 已提供）：改 `data/site.ts` / `data/projects.ts` → push（自动重新部署）。
 
 ## 五、上线后验证
 

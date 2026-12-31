@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import { getAllPosts, getExcerpt, getPostBySlug } from "@/lib/posts";
 import { MdxContent } from "@/lib/mdx";
 import { TagBadge } from "@/components/tag-badge";
-import { ArticleCta } from "@/components/article-cta";
 import { GiscusComments } from "@/components/giscus-comments";
-import { articleCta } from "@/data/cta";
 
 type PostPageProps = { params: Promise<{ slug: string }> };
 
@@ -52,7 +50,6 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
       </header>
       <MdxContent source={post.content} />
-      <ArticleCta cta={articleCta} />
       <GiscusComments />
     </article>
   );

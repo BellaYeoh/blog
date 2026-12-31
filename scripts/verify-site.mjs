@@ -15,7 +15,6 @@ const POST_TITLE = "我是如何用 Next.js + Vercel AI SDK + GitHub 搭建这�
 const POST_SLUG = "how-i-built-this-ai-blog";
 const OWN_TAG = "深度技术复盘";
 const OTHER_TAG = "独立观点与测评";
-const SERVICES = ["AI 应用 MVP 开发", "独立站搭建", "技术咨询"];
 
 if (!fs.existsSync(".next")) {
   console.error("未找到 .next 构建产物，请先运行 `npm run build`。");
@@ -179,22 +178,22 @@ async function main() {
       `status=${projects.status}`,
     );
 
-    // V-11 /services
+    // V-11 /services 已随 REQ-BLOG-11 作废下线
     const services = await get("/services");
     check(
       "V-11",
-      "/services 200 含 3 项服务与 mailto 链接",
-      services.status === 200 &&
-        SERVICES.every((name) => services.plain.includes(name)) &&
-        services.text.includes('href="mailto:your-email@example.com"'),
+      "/services 已下线（返回 404）",
+      services.status === 404,
       `status=${services.status}`,
     );
 
-    // V-12 文章 CTA
+    // V-12 详情页不再渲染商业 CTA（REQ-BLOG-12 作废）
     check(
       "V-12",
-      "详情页含文章末尾 CTA 与 /services 链接",
-      post.plain.includes("有合作或定制需求？") && post.text.includes('href="/services"'),
+      "详情页不含商业 CTA 与 /services 链接",
+      !post.plain.includes("有合作或定制需求？") &&
+        !post.plain.includes("查看合作方式") &&
+        !post.text.includes('href="/services"'),
     );
 
     // V-13 未配置 giscus 时不渲染评论区

@@ -1,12 +1,12 @@
 # BLOG-PLAN-001 · M1 首版上线
 
 > 编号：BLOG-PLAN-001（永不复用）
-> 版本：v1.1（2026-12-31）
+> 版本：v1.2（2026-12-31）
 > 状态：🔄 执行中
 > 性质：实施计划
 > 来源：`BLOG-LTP-001` v1.3 §四 里程碑 M1（2026-12-30 用户「确认，按 v1.2 立项开工」已确认）
 > 前置：C-05 站点素材（缺失先用占位，不阻塞开发）；上线（M08）需用户提供 GitHub 仓库 / Vercel 项目 / 域名 DNS 配置——见 [部署说明](./BLOG-PLAN-001-部署说明.md) §〇（U1~U7）
-> 规格基线：`BLOG-LTP-001` v1.3 §二（REQ-BLOG-01~06、10~18；AC-BLOG-01-1~3、02-1~2、03-1~3、04-1~3、05-1~3、06-1~2、10-1~3、11-1~2、12-1~2、13-1~3、14-1~2、15-1~3、16-1~2、17-1~2、18-1）
+> 规格基线：`BLOG-LTP-001` v1.4 §二（REQ-BLOG-01~06、10、13~18；AC-BLOG-01-1~3、02-1~2、03-1~3、04-1~3、05-1~3、06-1~2、10-1~3、13-1~3、14-1~2、15-1~3、16-1~2、17-1~2、18-1）
 > 验证环境：Node v24.14.0 + npm 11.9.0（本机）；Vitest 5.1.2（jsdom 组件 / node 单元）· `next build` + `next start` 集成校验（`scripts/verify-site.mjs`）· Playwright 1.66.1（chromium 1260）响应式校验（`scripts/e2e-responsive.mjs`）；部署后验证归口 Ops
 > 关联文档：[BLOG-LTP-001](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md) · [部署说明](./BLOG-PLAN-001-部署说明.md) · [工作流台账](../../工作流台账.md) · [任务台账](../../任务台账.md)
 
@@ -14,11 +14,12 @@
 
 ## 〇、结论速览
 
-- 把 `BLOG-LTP-001` M1 首版上线落成 8 个任务模块（M01~M08）：工程基线 → 内容层 → 博客核心页面 → SEO/响应式 → 栏目与 CTA → giscus → 首发文 → 上线。
+- 把 `BLOG-LTP-001` M1 首版上线落成 8 个任务模块（M01~M08）：工程基线 → 内容层 → 博客核心页面 → SEO/响应式 → Projects 栏目 → giscus → 首发文 → 上线。
 - 技术路线：从零 Next.js 16（App Router）+ TypeScript + Tailwind CSS 4 + MDX（`next-mdx-remote` + `gray-matter` + `remark-gfm`），无数据库、不接 AI；部署走 GitHub → Vercel + 自定义域名。
 - 本批（M01~M07）本机可完成并验证；M08（自动部署、域名 HTTPS）需要用户提供 GitHub / Vercel / 域名 DNS 配置后在线上验证（清单见部署说明 §〇 U1~U7）。
 - 站点文案（站点名、作者、邮箱、项目/服务清单）先用占位，待 C-05 补齐后替换。
 - **2026-12-31 批次 A（M01~M07）完成本机实现与验证**：`npm test` 9 文件 29 用例通过 · `npm run build` 退出码 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 退出码 0 · `npm run dev` 首页 HTTP 200；M08 待用户提供配置（清单见部署说明 §〇 U1~U7）。
+- **2026-12-31 v1.2（规格同步 LTP-001 v1.4）**：按用户决定去掉商业相关内容（Services / Hire Me 与文章末尾 CTA，REQ-BLOG-11/12 作废），M05 缩减为 Projects 栏目；删除相关页面 / 组件 / 数据 / 测试，复跑全绿（`npm test` 7 文件 25 用例 · `npm run build` 0 · `npm run test:site` 15/15（V-11 改为 `/services` 404、V-12 改为无商业 CTA）· `npm run test:e2e` 6/6 · `npm run lint` 0）。
 
 ## 一、背景与现状实测
 
@@ -40,8 +41,6 @@
 | REQ-BLOG-05 SEO / sitemap / robots | P0 | AC-05-1、05-2、05-3 | M04 |
 | REQ-BLOG-06 响应式 | P0 | AC-06-1、06-2 | M04 |
 | REQ-BLOG-10 Projects 栏目 | P0 | AC-10-1、10-2、10-3 | M05 |
-| REQ-BLOG-11 Services / Hire Me 栏目 | P0 | AC-11-1、11-2 | M05 |
-| REQ-BLOG-12 文章末尾 CTA | P0 | AC-12-1、12-2 | M05 |
 | REQ-BLOG-13 giscus 评论区 | P0 | AC-13-1、13-2、13-3 | M06 |
 | REQ-BLOG-14 自动部署 | P0 | AC-14-1、14-2 | M08 |
 | REQ-BLOG-15 本地工程基线 | P0 | AC-15-1、15-2、15-3 | M01 |
@@ -49,7 +48,7 @@
 | REQ-BLOG-17 自定义域名 HTTPS | P0 | AC-17-1、17-2 | M08 |
 | REQ-BLOG-18 首发文章 | P0 | AC-18-1 | M07 |
 
-合计 15 条 REQ / 36 条 AC。REQ-BLOG-07/08/09 为 ⏸ 暂缓的 AI 能力、REQ-BLOG-19 已作废，均不在本计划范围。
+合计 13 条 REQ / 32 条 AC。REQ-BLOG-07/08/09 为 ⏸ 暂缓的 AI 能力、REQ-BLOG-11/12/19 已作废，均不在本计划范围。
 
 ### 2.2 增量规格
 
@@ -76,11 +75,10 @@
 | 路由 | 说明 | 数据源 |
 |---|---|---|
 | `/` | 首页文章列表（date 降序；空状态文案「暂无文章」） | `posts/`（`lib/posts.ts`） |
-| `/posts/[slug]` | 文章详情：标题、日期、标签、MDX 正文、CTA、giscus 评论区 | `posts/<slug>.md(x)` |
+| `/posts/[slug]` | 文章详情：标题、日期、标签、MDX 正文、giscus 评论区 | `posts/<slug>.md(x)` |
 | `/tags` | 标签总览（全部在用标签 + 文章数量） | `lib/posts.ts` 聚合 |
 | `/tags/[tag]` | 该标签下的文章列表 | `lib/posts.ts` 过滤 |
 | `/projects` | Projects 栏目（无数据时显示空状态） | `data/projects.ts` |
-| `/services` | Services / Hire Me 栏目 | `data/services.ts` |
 | `/sitemap.xml` | 站点地图：首页 + 全部文章 URL | `app/sitemap.ts` |
 | `/robots.txt` | 允许抓取 + 指向 sitemap | `app/robots.ts` |
 | 404（`not-found`） | 不存在的路径 / 文章 | `app/not-found.tsx` |
@@ -96,10 +94,8 @@
 
 | 文件 | 内容 | 初始值（C-05 待替换） |
 |---|---|---|
-| `data/site.ts` | 站点名、作者、描述、联系邮箱 | 占位：站点名「我的博客」、作者「站长」、描述一句、邮箱 `your-email@example.com` |
+| `data/site.ts` | 站点名、作者、描述 | 占位：站点名「我的博客」、作者「站长」、描述一句 |
 | `data/projects.ts` | 项目清单 `{name, description, demoUrl?, repoUrl?, highlights?}` | `[]`（空 → 显示空状态） |
-| `data/services.ts` | 服务清单 + 联系邮箱 | 3 项服务（AI 应用 MVP 开发 / 独立站搭建 / 技术咨询，取自指南）+ 占位邮箱 |
-| `data/cta.ts` | 文章末尾 CTA 文案与链接 | 文案 + 链接 `/services` |
 
 **环境变量（`.env.example` 只列变量名，无真实值）**
 
@@ -122,16 +118,17 @@
 
 | # | 决策 | 结论 | 依据 |
 |---|---|---|---|
-| D1 | 路由结构 | `/posts/[slug]`、`/tags`、`/tags/[tag]`、`/projects`、`/services` | AC-BLOG-03-1 等引用路径；语义直白 |
+| D1 | 路由结构 | `/posts/[slug]`、`/tags`、`/tags/[tag]`、`/projects` | AC-BLOG-03-1 等引用路径；语义直白（`/services` 随 REQ-BLOG-11 作废下线） |
 | D2 | slug 规则 | 文件名去扩展名 | 简单可预期，AC-03-1 |
 | D3 | frontmatter 校验 | 加载时严格校验 title/date，缺/非法即抛错（含文件名+字段名） | AC-01-3 |
 | D4 | MDX 渲染 | `next-mdx-remote/rsc` + `remark-gfm` | 支持 GFM 表格/代码块（AC-03-3） |
-| D5 | 配置化内容 | `data/*.ts` 静态数据模块 | AC-10-2 / 11-2 / 12-2「改配置→重建生效」 |
+| D5 | 配置化内容 | `data/*.ts` 静态数据模块（`site.ts`、`projects.ts`） | AC-10-2「改配置→重建生效」 |
 | D6 | giscus 缺配置 | 任一 giscus 变量缺失 → 不渲染评论区 | AC-13-3 |
 | D7 | 测试栈 | Vitest 单元/组件 + `scripts/verify-site.mjs` 集成 + Playwright 响应式 | 本机可跑，覆盖 36 条 AC 中可自动化的部分 |
 | D8 | 404 页 | `app/not-found.tsx`，含返回首页链接 | AC-03-2 |
-| D9 | 占位文案 | 站点名/邮箱/项目清单先用占位；C-05 后替换 | 用户素材未全提供，不阻塞开发 |
+| D9 | 占位文案 | 站点名/项目清单先用占位；C-05 后替换 | 用户素材未全提供，不阻塞开发 |
 | D10 | 渲染模式 | 关闭脚手架默认的 `cacheComponents` / `partialPrefetching`，全站静态 SSG（`generateStaticParams`，构建时读取 `posts/`） | 开启 `cacheComponents` 后 `SiteFooter` 的 `new Date()` 被判为不稳定值，`/_not-found` 预渲染失败（2026-12-31 实测）；本站不使用 `"use cache"` / PPR |
+| D11 | 商业内容 | 首版不做 Services / Hire Me 与文章末尾 CTA（2026-12-31 用户决定，REQ-BLOG-11/12 作废，见 LTP-001 v1.4） | 保持个人非商业用途，符合 Vercel Hobby 计划 |
 
 ## 四、任务模块表
 
@@ -141,7 +138,7 @@
 | M02 | 内容层：文章读取 / 校验 / MDX 渲染 | REQ-01；AC-01-1~3 | dev → qa → pm | M01 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
 | M03 | 博客核心页面：首页 / 详情 / 标签 / 404 | REQ-02、03、04；AC-02-1~2、03-1~3、04-1~3 | dev → qa → pm | M02 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
 | M04 | SEO、sitemap、robots 与响应式壳子 | REQ-05、06；AC-05-1~3、06-1~2 | dev → qa → pm | M03 | `npm run test:site` · `npm run test:e2e` | ✅ 已验收（2026-12-31 本机实测） |
-| M05 | 栏目与转化：Projects / Services / 文章 CTA | REQ-10、11、12；AC-10-1~3、11-1~2、12-1~2 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
+| M05 | Projects 栏目（配置化） | REQ-10；AC-10-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 复测；v1.2 撤除 Services / CTA） |
 | M06 | giscus 评论区 | REQ-13；AC-13-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（本机可测项；AC-13-2 待部署后验证） |
 | M07 | 首发文章 | REQ-18；AC-18-1 | dev → qa → pm | M02 | `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
 | M08 | 上线：自动部署与自定义域名 | REQ-14、17；AC-14-1~2、17-1~2 | ops → pm | M01~M07 + 用户提供配置 | 部署后验证（见部署说明 §五） | ⬜ 待启动（等用户配置） |
@@ -206,20 +203,20 @@
 | TDD 记录 | 2026-12-31 dev 自验：verify-site V-05/V-06/V-07 通过；`e2e-responsive.mjs` E-01/E-02（375px、1280px × 首页/详情/Projects）6/6 通过（Playwright 1.66.1 需 `npx playwright install chromium` 补齐 chromium 1260） |
 | 状态 | ✅ 已验收（2026-12-31 本机实测） |
 
-### M05 · 栏目与转化：Projects / Services / 文章 CTA
+### M05 · Projects 栏目（配置化）
 
 | 项 | 内容 |
 |---|---|
-| 规格引用 | REQ-BLOG-10/11/12；AC-BLOG-10-1~3、11-1~2、12-1~2 |
+| 规格引用 | REQ-BLOG-10；AC-BLOG-10-1~3（v1.2 起不含原 REQ-BLOG-11/12：Services / Hire Me 与文章 CTA 已随 LTP-001 v1.4 作废） |
 | 台账号 | T-20261230-05 |
 | 角色链 | dev → qa → pm |
-| 文件边界 | `data/site.ts` · `data/projects.ts` · `data/services.ts` · `data/cta.ts` · `app/projects/page.tsx` · `app/services/page.tsx` · `components/projects-view.tsx` · `components/services-view.tsx` · `components/article-cta.tsx` · `tests/component/projects-view.test.tsx` · `services-view.test.tsx` · `article-cta.test.tsx` |
-| 共享文件需求 | `app/posts/[slug]/page.tsx` 挂 CTA（收口员串行） |
-| 测试先行 | 组件测试 C05~C08；集成 V-10~V-12 |
+| 文件边界 | `data/projects.ts` · `app/projects/page.tsx` · `components/projects-view.tsx` · `tests/component/projects-view.test.tsx` |
+| 共享文件需求 | 无 |
+| 测试先行 | 组件测试 `projects-view.test.tsx`（TC-M05-01~03）；集成 V-10（`/projects` 空状态）；回归 V-11（`/services` 404）与 V-12（详情页无商业 CTA） |
 | 自验命令 | `npm test` · `npm run test:site` |
 | 依赖 | M03 |
-| TDD 记录 | 2026-12-31 dev 自验：`projects-view` / `services-view` / `article-cta` 组件测试（TC-M05-01~07）通过；verify-site V-10~V-12 通过；配置化重建实测：临时改 `data/projects.ts`（新增项目）、`data/site.ts`（email，`contactEmail` 取自 `siteConfig.email`）、`data/cta.ts`（title）→ 重新构建后 `/projects`、`/services`、文章详情页均反映新配置（AC-10-2/11-2/12-2 PASS），随后还原 data 文件并重建基线 |
-| 状态 | ✅ 已验收（2026-12-31 本机实测） |
+| TDD 记录 | 2026-12-31 dev 自验：`projects-view.test.tsx`（TC-M05-01~03）通过；verify-site V-10 通过；配置化重建实测：临时改 `data/projects.ts` 新增项目 → 重新构建后 `/projects` 出现新条目（AC-10-2 PASS）→ 还原并重建基线。同日 v1.2 撤除 Services / Hire Me 与文章 CTA 后复跑全绿（`npm test` 25/25 · V-11 `/services` 404 · V-12 无商业 CTA） |
+| 状态 | ✅ 已验收（2026-12-31 复测；v1.2 范围调整后） |
 
 ### M06 · giscus 评论区
 
@@ -300,10 +297,6 @@
 | AC-BLOG-10-1 | TC-M05-01 | `tests/component/projects-view.test.tsx`（名称/简介/href） | 组件 | M05 | ✅ |
 | AC-BLOG-10-2 | TC-M05-02 | `projects-view.test.tsx`（新条目渲染）+ 改 `data/projects.ts` 后重建验证 | 组件/构建后验证 | M05 | ✅ |
 | AC-BLOG-10-3 | TC-M05-03 | `projects-view.test.tsx`（空状态）+ `verify-site` V-10 | 组件/集成 | M05 | ✅ |
-| AC-BLOG-11-1 | TC-M05-04 | `tests/component/services-view.test.tsx` + `verify-site` V-11 | 组件/集成 | M05 | ✅ |
-| AC-BLOG-11-2 | TC-M05-05 | `services-view.test.tsx`（新联系方式渲染）+ 改 `data/site.ts` 邮箱（`contactEmail` 取自 `siteConfig.email`）后重建验证 | 组件/构建后验证 | M05 | ✅（2026-12-31 实测） |
-| AC-BLOG-12-1 | TC-M05-06 | `tests/component/article-cta.test.tsx` + `verify-site` V-12 | 组件/集成 | M05 | ✅ |
-| AC-BLOG-12-2 | TC-M05-07 | `article-cta.test.tsx`（新文案渲染）+ 改 `data/cta.ts` 后重建验证 | 组件/构建后验证 | M05 | ✅ |
 | AC-BLOG-13-1 | TC-M06-01 | `tests/component/giscus-comments.test.tsx`（完整配置渲染 Giscus） | 组件 | M06 | ✅ |
 | AC-BLOG-13-2 | TC-M06-02 | 部署后人工验证（GitHub 登录后在评论区发表评论） | 不可测层（人工） | M06 | ⬜ 待部署后验证 |
 | AC-BLOG-13-3 | TC-M06-03 | `giscus-comments.test.tsx`（缺配置 null）+ `verify-site` V-13 | 组件/集成 | M06 | ✅ |
@@ -318,6 +311,8 @@
 | AC-BLOG-17-2 | TC-M08-04 | 部署说明 §五 步骤 6（`curl -I http://<domain>` 返回 3xx → https） | 部署后验证 | M08 | ⬜ 待部署后验证 |
 | AC-BLOG-18-1 | TC-M07-01 | `verify-site` V-01（首页含首发文标题 + 「深度技术复盘」标签；详情页可读） | 集成 | M07 | ✅ |
 
+> v1.2 说明：AC-BLOG-11-1/11-2/12-1/12-2 随 REQ-BLOG-11/12 作废删除；`verify-site` 的 V-11/V-12 改为撤除后的回归断言（`/services` 返回 404；详情页不含商业 CTA 与 `/services` 链接）。
+
 ### 6.2 回归范围与上线后验证
 
 - 本机回归：每次改动后 `npm test` + `npm run build` + `npm run test:site` + `npm run test:e2e`。
@@ -325,8 +320,8 @@
 
 ## 七、风险与边界 / 明确不做的事
 
-- 不做 AI / 大模型功能（REQ-BLOG-07/08/09 暂缓）；不做数据库、登录、支付、吉他/尤克里里主题。
-- 站点文案素材先用占位（C-05 待提供）：站点名「我的博客」、作者「站长」、邮箱 `your-email@example.com`、项目清单为空——上线前请用户替换（或提供后由 Dev 替换）。
+- 不做 AI / 大模型功能（REQ-BLOG-07/08/09 暂缓）；不做数据库、登录、支付、吉他/尤克里里主题；不做商业转化内容（Services / Hire Me 与文章 CTA，REQ-BLOG-11/12 作废，2026-12-31）。
+- 站点文案素材先用占位（C-05 待提供）：站点名「我的博客」、作者「站长」、项目清单为空——上线前请用户替换（或提供后由 Dev 替换）。
 - giscus 需要 GitHub 仓库公开 + 启用 Discussions + 安装 giscus App 并生成配置（缺失时评论区不显示，不影响页面）。
 - `NEXT_PUBLIC_SITE_URL` 未配置时默认 `http://localhost:3000`；线上必须配为正式域名（影响 sitemap / og:url）。
 - 首发文内容为 Dev 起草的初稿，发布前可由用户润色。
@@ -336,8 +331,9 @@
 
 | # | 事项 | 现状 / 默认口径 | 等谁 | 状态 |
 |---|---|---|---|---|
-| P-01 | 站点素材（C-05）：站点名、作者名、邮箱、域名、项目清单、服务清单、GitHub 仓库名 | 先用占位；域名 / 仓库名上线时需要 | 用户 | ⬜ 待提供 |
+| P-01 | 站点素材（C-05）：站点名、作者名、域名（用户 2026-12-31 表示暂无自定义域名）、项目清单 | 站点名 / 作者 / 项目先用占位；无域名时生产 URL 用 Vercel 默认域名（待 Vercel 分配域名后填 `NEXT_PUBLIC_SITE_URL`） | 用户 | ⬜ 待提供 |
 | P-02 | giscus 配置（repo / repoId / category / categoryId） | 未配置时评论区不显示 | 用户（GitHub 侧操作） | ⬜ 待提供 |
+| P-03 | 无自定义域名时 REQ-BLOG-17 口径（LTP-001 v1.4 待确认） | 方案 A：改为「Vercel 默认域名 HTTPS」验收 AC-17-1/17-2；方案 B：REQ-17 移到后续里程碑 | 用户 | ⬜ 待拍板（工作流台账 P-20261231-01） |
 
 ## 九、变更记录
 
@@ -345,3 +341,4 @@
 |---|---|---|
 | v1.0 | 2026-12-30 | 立项初版：PM 规格基线 + Dev 技术设计 §三 + 任务模块 M01~M08 + 追溯矩阵 |
 | v1.1 | 2026-12-31 | 批次 A（M01~M07）完成本机实现与验证：回填 TDD 记录与状态、新增 D10（关闭 cacheComponents，全静态 SSG）、实测结果（`npm test` 29/29 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0 · `npm run dev` 首页 200）；清理脚手架默认素材（`public/*.svg`、默认 `favicon.ico`）并重写 README；修正文件边界清单与「部署说明 §〇」引用；M08 待用户配置 |
+| v1.2 | 2026-12-31 | 规格同步 LTP-001 v1.4：撤除商业相关内容（REQ-BLOG-11 Services / Hire Me、REQ-BLOG-12 文章末尾 CTA 作废）；M05 缩减为 Projects 栏目，规格基线 13 REQ / 32 AC；删除相关路由、配置表、追溯矩阵行（AC-11/12）；V-11/V-12 改为撤除回归断言；新增 D11；实测（`npm test` 25/25 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0）；记录无域名待拍板 P-03 |
