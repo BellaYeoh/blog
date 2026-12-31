@@ -1,6 +1,6 @@
 # 项目上下文 · AI 个人博客（BLOG）
 
-> 状态：✅ 已生效（v0.5 · 2026-12-31 跟随 BLOG-LTP-001 v1.4 / BLOG-PLAN-001 v1.2 刷新）
+> 状态：✅ 已生效（v0.6 · 2026-12-31 跟随 BLOG-LTP-001 v1.5 / BLOG-PLAN-001 v1.3 刷新）
 > 绑定时间：2026-12-30 · 上次刷新：2026-12-31
 > 这里是事实，不是经验——经验在 `roles/<角色>/project-notes.md`。每条事实标「怎么核实的」。
 
@@ -73,3 +73,4 @@
 | 2026-12-31 | 工程已初始化并实测：§1 地图/共享文件/代码位置刷新；§3 测试环境回填真实命令与实测结果（test 29/29 · build 0 · test:site 15/15 · test:e2e 6/6 · lint 0 · dev 200） | BLOG-PLAN-001 v1.1（M01~M07 完成本机验证） |
 | 2026-12-31 | 用户授权上传代码：`git init` → 提交 `387cb1b` → push `origin main`（`https://github.com/BellaYeoh/blog.git`）；§1 地图与 §3 基线刷新 | 用户「可以上传代码了」 |
 | 2026-12-31 | 去掉商业相关内容（LTP-001 v1.4 / PLAN-001 v1.2）：删除 `/services`、文章 CTA 及相关组件/数据/测试；§1 代码地图刷新（data 仅 `site.ts`/`projects.ts`）；§3 测试数 7 文件 25 用例 | 用户「先把商业相关的内容去掉」（Vercel Hobby 非商业用途） |
+| 2026-12-31 | REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（LTP-001 v1.5 / PLAN-001 v1.3）；`data/site.ts` 的站点 URL 增加 `VERCEL_PROJECT_PRODUCTION_URL` 兜底（未设 `NEXT_PUBLIC_SITE_URL` 时 sitemap/og 指向默认域名），新增单测 `tests/unit/site.test.ts`（TC-M01-06）；§3 测试数 8 文件 29 用例 | 用户「改用 Vercel 默认域名 HTTPS 验收」 |

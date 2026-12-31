@@ -1,8 +1,8 @@
 # 部署说明 · BLOG-PLAN-001 · 2026-12-30
 
-> 适用基线：2026-12-31（M01~M07 本机实现与验证已通过：`npm test` 29/29 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6；代码已推送 GitHub `main`，首个提交 `387cb1b`）
+> 适用基线：2026-12-31（M01~M07 本机实现与验证已通过：`npm test` 8 文件 29 用例 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6；已撤除商业相关内容（LTP-001 v1.4）；REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（LTP-001 v1.5）；代码已推送 GitHub `main`，首个提交 `387cb1b`）
 > 代码仓库与提交：GitHub `https://github.com/BellaYeoh/blog.git`（`main` 分支，首个提交 `387cb1b`）；本地 `/Users/bellayeoh/Documents/study/blog` 已 git init 并关联 `origin`
-> 关联：[BLOG-PLAN-001](./BLOG-PLAN-001-M1首版上线.md) · [BLOG-LTP-001 v1.3](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md)
+> 关联：[BLOG-PLAN-001 v1.3](./BLOG-PLAN-001-M1首版上线.md) · [BLOG-LTP-001 v1.5](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md)
 > 角色：Ops 上线准备（M08）；按专家卡边界，以下线上操作均由**用户执行或授权**，Ops 只给步骤与验证口径。
 
 ---
@@ -14,9 +14,9 @@
 | # | 事项 | 需要你提供 / 操作的具体内容 | 用于 | 状态 |
 |---|---|---|---|---|
 | U1 | GitHub 仓库 | 一个**公开仓库**（giscus 要求公开；仓库名自定，如 `blog`）。请提供 `owner/repo` 与仓库地址；把本地代码提交并 push 到 `main` 由你发起（或授权后由我执行） | 代码托管 · Vercel 自动部署（REQ-14）· giscus | ⬜ 待提供 |
-| U2 | 自定义域名（可选，待拍板） | 具体域名（如 `www.example.com`）。在 Vercel 项目 **Settings → Domains** 添加后，按 Vercel 提示到你的 DNS 服务商加解析记录（根域名通常加 A 记录、www 加 CNAME，**以 Vercel 控制台给出的值为准**）。**用户 2026-12-31 表示暂无自定义域名：可先用 Vercel 默认域名 `https://<project>.vercel.app` 上线（`NEXT_PUBLIC_SITE_URL` 填它），REQ-17 口径待拍板（P-20261231-01）** | REQ-17 自定义域名 HTTPS | ⬜ 待拍板 |
+| U2 | 自定义域名（**可选，M1 不需要**） | **默认走 Vercel 默认域名**：Vercel 会分配 `https://<project>.vercel.app`（自动 HTTPS），据此验收 REQ-BLOG-17（2026-12-31 用户确认方案 A）。以后想换自有域名再补：Vercel **Settings → Domains** 添加 → 按 Vercel 提示在 DNS 服务商加解析（根域名通常 A、www 通常 CNAME，**以控制台给出的值为准**）→ 把 `NEXT_PUBLIC_SITE_URL` 改成新域名并 Redeploy | REQ-17 HTTPS | ⬜ 可选（默认域名即可上线） |
 | U3 | Vercel 账号侧 | 在 Vercel 控制台 **Add New → Project** 导入 U1 的 GitHub 仓库（Framework 自动识别 Next.js；Root Directory 保持仓库根；Build Command `npm run build`）。完成后告诉我项目地址（`https://<项目>.vercel.app`） | REQ-14 自动部署 | ⬜ 待提供 |
-| U4 | Vercel 环境变量 | 在 Vercel 项目 **Settings → Environment Variables** 配置 §二 的变量（Production 环境）：至少 `NEXT_PUBLIC_SITE_URL=https://<你的域名>`；要开评论区再配 4 个 giscus 变量。**不要把密钥值发在聊天里**，直接填在 Vercel 控制台即可 | REQ-05 / REQ-13 / REQ-17 | ⬜ 待配置 |
+| U4 | Vercel 环境变量 | 在 Vercel 项目 **Settings → Environment Variables** 配置 §二 的变量（Production 环境）：建议填 `NEXT_PUBLIC_SITE_URL=https://<项目>.vercel.app`（不填也会自动回退到 Vercel 默认域名，代码已内置 `VERCEL_PROJECT_PRODUCTION_URL` 兜底）；要开评论区再配 4 个 giscus 变量。**不要把密钥值发在聊天里**，直接填在 Vercel 控制台即可 | REQ-05 / REQ-13 / REQ-17 | ⬜ 待配置 |
 | U5 | giscus（可选，评论区） | ① 确认 U1 仓库为 public；② 仓库 **Settings → Features → Discussions** 勾选启用；③ 新建一个 Discussion 分类（如 `Comments`，类型 Announcements）；④ 打开 giscus.app，填入 `owner/repo`，复制生成的 `data-repo-id`、`data-category`、`data-category-id` | REQ-13 评论区 | ⬜ 可选 |
 | U6 | 站点素材（C-05） | 站点名、作者名、项目清单（名称、简介、Demo/仓库链接、技术要点）、是否修改占位文案（商业相关内容已撤除：无 Services / Hire Me 与文章 CTA，REQ-BLOG-11/12 作废） | data/*.ts 文案 · REQ-10 | ⬜ 待提供（缺省用占位） |
 | U7 | 首发文确认 | Dev 已起草《我是如何用 Next.js + Vercel AI SDK + GitHub 搭建这个 AI 博客的》初稿（`posts/how-i-built-this-ai-blog.mdx`），发布前请确认是否修订 | REQ-18 | ⬜ 待确认 |
@@ -36,7 +36,7 @@
 
 | 配置项 | 环境变量 | 示例 / 默认值 | 必填 | 说明 |
 |---|---|---|---|---|
-| 站点基础 URL | `NEXT_PUBLIC_SITE_URL` | 默认 `http://localhost:3000`；线上填 `https://<你的域名>` | 生产必填 | 影响 `metadataBase`、sitemap、robots、`og:url`（AC-05-1/05-2/05-3/17-1） |
+| 站点基础 URL | `NEXT_PUBLIC_SITE_URL` | 本地默认 `http://localhost:3000`；线上建议填 `https://<项目>.vercel.app`（或自有域名） | 生产建议填（不填自动回退 Vercel 默认域名） | 影响 `metadataBase`、sitemap、robots、`og:url`（AC-05-1/05-2/05-3/17-1） |
 | giscus 仓库 | `NEXT_PUBLIC_GISCUS_REPO` | 形如 `owner/repo` | 否 | 缺任一 giscus 项 → 详情页不渲染评论区（AC-13-3） |
 | giscus repo id | `NEXT_PUBLIC_GISCUS_REPO_ID` | giscus.app 提供 | 否 | 同上 |
 | giscus 分类名 | `NEXT_PUBLIC_GISCUS_CATEGORY` | 如 `Comments` | 否 | 同上 |
@@ -52,9 +52,9 @@
 
 ## 四、推荐部署顺序
 
-1. **GitHub**：在本地 `git init` → 提交 → 新建公开仓库并 push `main`（用户操作，或授权后由我执行；Dev 边界不自动提交推送）。
-2. **Vercel**：导入 GitHub 仓库 → 确认 Framework = Next.js、Root Directory = 仓库根 → 在 Settings → Environment Variables 配置 `NEXT_PUBLIC_SITE_URL`（以及可选的 giscus 4 项）→ Deploy。首次部署成功后记下 `https://<项目>.vercel.app`。
-3. **自定义域名**：Settings → Domains 添加域名 → 在 DNS 服务商按 Vercel 提示添加解析 → 等待证书签发（通常数分钟）。
+1. **GitHub**（已完成）：仓库 `https://github.com/BellaYeoh/blog.git`，`main` 分支已推送（首个提交 `387cb1b`，后续提交见 git log）。仓库当前为 Private；Vercel 导入私有仓库没问题，要开 giscus 需公开仓库或另建公开评论仓。
+2. **Vercel**：Add New → Project 导入该仓库 → 确认 Framework = Next.js、Root Directory = 仓库根 → Settings → Environment Variables 填 `NEXT_PUBLIC_SITE_URL`（可留空自动用默认域名）与可选 giscus 4 项 → Deploy。首次部署成功后记下默认域名 `https://<项目>.vercel.app`。
+3. **自定义域名（可选，M1 跳过）**：以后要自有域名再做——Settings → Domains 添加 → DNS 服务商按提示加解析 → 等待证书签发 → 把 `NEXT_PUBLIC_SITE_URL` 改成新域名并 Redeploy。
 4. **giscus**（若启用）：按 U5 开启 Discussions 与分类，把 4 个值填入 Vercel 环境变量并 Redeploy。
 5. **素材替换**（若 U6 已提供）：改 `data/site.ts` / `data/projects.ts` → push（自动重新部署）。
 
@@ -63,14 +63,14 @@
 | 步骤 | 命令 | 期望 | 对应 AC |
 |---|---|---|---|
 | 1. 自动部署 | 对 `main` push 一个提交，看 Vercel Deployments | 自动触发构建，状态 Ready；线上域名访问到该提交内容 | AC-BLOG-14-1 |
-| 2. 首页可访问 | `curl -sS -o /dev/null -w '%{http_code}\n' https://<域名>/` | `200` | AC-BLOG-14-1 / 17-1 |
-| 3. 文章详情 | `curl -sS https://<域名>/posts/how-i-built-this-ai-blog \| grep -c '我是如何用 Next.js'` | 输出 ≥ 1 | AC-BLOG-03-1 / 18-1 |
+| 2. 首页可访问 | `curl -sS -o /dev/null -w '%{http_code}\n' https://<站点域名>/`（M1 用 `https://<项目>.vercel.app`） | `200` | AC-BLOG-14-1 / 17-1 |
+| 3. 文章详情 | `curl -sS https://<站点域名>/posts/how-i-built-this-ai-blog \| grep -c '我是如何用 Next.js'` | 输出 ≥ 1 | AC-BLOG-03-1 / 18-1 |
 | 4. 构建失败保留旧版 | 推一个含构建错误的提交（之后 revert），看 Deployments | 本次部署 Error，线上仍可访问上一成功版本 | AC-BLOG-14-2 |
-| 5. HTTPS | `curl -sSI https://<域名>/ \| head -1`；`echo \| openssl s_client -connect <域名>:443 -servername <域名> 2>/dev/null \| openssl x509 -noout -dates` | `HTTP/2 200`（或 `HTTP/1.1 200`）；证书有效期覆盖当前日期 | AC-BLOG-17-1 |
-| 6. HTTP → HTTPS | `curl -sSI http://<域名>/ \| grep -iE '^(HTTP/\|location:)'` | 返回 3xx 且 `Location: https://<域名>/` | AC-BLOG-17-2 |
-| 7. sitemap / robots | `curl -sS https://<域名>/sitemap.xml \| grep -c '<loc>https://<域名>'`；`curl -sS https://<域名>/robots.txt` | ≥ 2（首页 + 文章）；看到 `Sitemap: https://<域名>/sitemap.xml` | AC-BLOG-05-2 / 05-3 |
+| 5. HTTPS | `curl -sSI https://<站点域名>/ \| head -1`；`echo \| openssl s_client -connect <站点域名>:443 -servername <站点域名> 2>/dev/null \| openssl x509 -noout -dates` | `HTTP/2 200`（或 `HTTP/1.1 200`）；证书有效期覆盖当前日期（Vercel 默认域名同样自动签发证书） | AC-BLOG-17-1 |
+| 6. HTTP → HTTPS | `curl -sSI http://<站点域名>/ \| grep -iE '^(HTTP/\|location:)'` | 返回 3xx 且 `Location: https://<站点域名>/` | AC-BLOG-17-2 |
+| 7. sitemap / robots | `curl -sS https://<站点域名>/sitemap.xml \| grep -c '<loc>https://<站点域名>'`；`curl -sS https://<站点域名>/robots.txt` | ≥ 2（首页 + 文章）；看到 `Sitemap: https://<站点域名>/sitemap.xml`（若未设 `NEXT_PUBLIC_SITE_URL`，应自动指向 Vercel 默认域名而非 localhost） | AC-BLOG-05-2 / 05-3 |
 | 8. giscus 评论（若启用） | 打开任一文章详情页，滚动到评论区，用 GitHub 账号发一条评论 | 页面评论区显示该评论，对应 GitHub Discussions 生成一条讨论 | AC-BLOG-13-2 |
-| 9. 密钥暴露面 | 浏览器打开文章页 → 查看源码 / 网络请求；或 `curl -sS https://<域名>/posts/how-i-built-this-ai-blog \| grep -cE 'sk-[A-Za-z0-9]{20,}'` | 无 API Key 等凭据；计数 `0` | AC-BLOG-16-2 |
+| 9. 密钥暴露面 | 浏览器打开文章页 → 查看源码 / 网络请求；或 `curl -sS https://<站点域名>/posts/how-i-built-this-ai-blog \| grep -cE 'sk-[A-Za-z0-9]{20,}'` | 无 API Key 等凭据；计数 `0` | AC-BLOG-16-2 |
 
 > 验证记录格式：日期 / 执行人 / 环境（Vercel Production 或本机）/ 命令 + 实际输出摘要；由 Ops 记录后交 PM 签署 M08。
 

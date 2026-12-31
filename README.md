@@ -53,7 +53,7 @@ summary: "一句话摘要"       # 可选（缺省时用正文前 120 字生成 
 
 | 变量 | 说明 |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | 站点基础 URL，如 `https://your-domain.com`（影响 metadataBase / sitemap / robots / og:url；本地默认 `http://localhost:3000`） |
+| `NEXT_PUBLIC_SITE_URL` | 站点基础 URL，如 `https://your-project.vercel.app`（影响 metadataBase / sitemap / robots / og:url；**不填会自动回退到 Vercel 默认域名** `VERCEL_PROJECT_PRODUCTION_URL`，本地默认 `http://localhost:3000`） |
 | `NEXT_PUBLIC_GISCUS_REPO` 等 4 项 | giscus 评论区配置；任一项缺失则文章页不渲染评论区 |
 
 ## 部署
