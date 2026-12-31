@@ -110,7 +110,7 @@
 | AC-BLOG-17-1 HTTPS | 同上 | HTTPS 请求成功取回 200 页面，TLS 握手与证书校验通过（Vercel 默认域名自动签发证书） | ✅ 通过 |
 | AC-BLOG-17-2 http→https | 本机（`*.vercel.app` 链路超时） | 本机到 Vercel 连接超时（10~75s），无法从本机发起点验证 | ⬜ 待验（换可达网络执行步骤 6） |
 | AC-BLOG-14-2 构建失败保留旧版 | — | 需推送一次含构建错误的提交再 revert | ⬜ 待验（等用户授权推坏提交） |
-| AC-BLOG-13-2 giscus 评论 | — | 仓库已转 Public ✅、Discussions 已启用 ✅（2026-12-31 实测 `has_discussions: true`，默认分类 General / Announcements / Q&A / Ideas / Polls / Show and tell 已在）；缺：安装 giscus App、取 `categoryId`、Vercel 配 4 个变量并 Redeploy | ⬜ 待验（配置完成后发一条评论验证） |
+| AC-BLOG-13-2 giscus 评论 | Vercel Production（外部链路取回线上 HTML + GitHub REST 只读） | 环境变量已配并 Redeploy：前端产物内联 `repo=BellaYeoh/blog`、`repoId=R_kgDOWokOAA`、`category=General`、`categoryId=DIC_kwDOWokOAM4DO0rg`；线上文章页已渲染 `<section data-testid="comments">` 评论区区块；仓库 Discussions **#1** 已由 `giscus[bot]` 自动生成（分类 General，`node_id` 与环境变量一致，`html_url=https://github.com/BellaYeoh/blog/discussions/1`）→ widget → GitHub OAuth → GraphQL 链路打通；该讨论 `comments=0`、仅 2 个 reaction | ⬜ 待验（差一条带正文的用户评论：在线上文章页评论区输入文字提交 → 页面显示该评论且讨论下出现评论） |
 
 ## 六、回滚预案
 

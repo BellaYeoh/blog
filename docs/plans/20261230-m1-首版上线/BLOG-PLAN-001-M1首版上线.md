@@ -1,7 +1,7 @@
 # BLOG-PLAN-001 · M1 首版上线
 
 > 编号：BLOG-PLAN-001（永不复用）
-> 版本：v1.4（2026-12-31）
+> 版本：v1.5（2026-12-31）
 > 状态：🔄 执行中
 > 性质：实施计划
 > 来源：`BLOG-LTP-001` v1.3 §四 里程碑 M1（2026-12-30 用户「确认，按 v1.2 立项开工」已确认）
@@ -142,9 +142,9 @@
 | M03 | 博客核心页面：首页 / 详情 / 标签 / 404 | REQ-02、03、04；AC-02-1~2、03-1~3、04-1~3 | dev → qa → pm | M02 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
 | M04 | SEO、sitemap、robots 与响应式壳子 | REQ-05、06；AC-05-1~3、06-1~2 | dev → qa → pm | M03 | `npm run test:site` · `npm run test:e2e` | ✅ 已验收（2026-12-31 本机实测） |
 | M05 | Projects 栏目（配置化） | REQ-10；AC-10-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（2026-12-31 复测；v1.2 撤除 Services / CTA） |
-| M06 | giscus 评论区 | REQ-13；AC-13-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（本机可测项；AC-13-2 待部署后验证） |
+| M06 | giscus 评论区 | REQ-13；AC-13-1~3 | dev → qa → pm | M03 | `npm test` · `npm run test:site` | ✅ 已验收（本机可测项；线上链路已通：Discussions #1 由 giscus[bot] 生成；AC-13-2 待补一条带正文的评论） |
 | M07 | 首发文章 | REQ-18；AC-18-1 | dev → qa → pm | M02 | `npm run test:site` | ✅ 已验收（2026-12-31 本机实测） |
-| M08 | 上线：自动部署与 HTTPS（Vercel 默认域名） | REQ-14、17；AC-14-1~2、17-1~2 | ops → pm | M01~M07 + 用户提供 Vercel 项目配置 | 部署后验证（见部署说明 §五） | 🔄 进行中（已上线；AC-14-1 / 17-1 已验，AC-14-2 / 17-2 / 13-2 待验） |
+| M08 | 上线：自动部署与 HTTPS（Vercel 默认域名） | REQ-14、17；AC-14-1~2、17-1~2 | ops → pm | M01~M07 + 用户提供 Vercel 项目配置 | 部署后验证（见部署说明 §五） | 🔄 进行中（已上线；AC-14-1 / 17-1 已验；AC-13-2 差一条带正文的评论；AC-14-2 / 17-2 待验） |
 
 ### M01 · 工程初始化与测试基线
 
@@ -301,7 +301,7 @@
 | AC-BLOG-10-2 | TC-M05-02 | `projects-view.test.tsx`（新条目渲染）+ 改 `data/projects.ts` 后重建验证 | 组件/构建后验证 | M05 | ✅ |
 | AC-BLOG-10-3 | TC-M05-03 | `projects-view.test.tsx`（空状态）+ `verify-site` V-10 | 组件/集成 | M05 | ✅ |
 | AC-BLOG-13-1 | TC-M06-01 | `tests/component/giscus-comments.test.tsx`（完整配置渲染 Giscus） | 组件 | M06 | ✅ |
-| AC-BLOG-13-2 | TC-M06-02 | 部署后人工验证（GitHub 登录后在评论区发表评论） | 不可测层（人工） | M06 | ⬜ 待验证（仓库已 Public、Discussions 已启用；待装 giscus App + 配 4 个变量后验证） |
+| AC-BLOG-13-2 | TC-M06-02 | 部署后人工验证（GitHub 登录后在评论区发表评论） | 不可测层（人工） | M06 | ⬜ 待验证（2026-12-31 线上实测：4 个 giscus 变量已进构建生效，Discussions **#1** 已由 `giscus[bot]` 自动生成（分类 General，`node_id=DIC_kwDOWokOAM4DO0rg` 与环境变量一致）→ 链路通；但该讨论 `comments=0`、仅 2 个 reaction，尚缺一条带正文的用户评论） |
 | AC-BLOG-13-3 | TC-M06-03 | `giscus-comments.test.tsx`（缺配置 null）+ `verify-site` V-13 | 组件/集成 | M06 | ✅ |
 | AC-BLOG-14-1 | TC-M08-01 | 部署说明 §五 步骤 1~3（push → Vercel 自动构建 → 线上访问） | 部署后验证 | M08 | ✅（2026-12-31 线上实测：push `c7c541e` 后线上首页/详情页可访问且内容对应该提交） |
 | AC-BLOG-14-2 | TC-M08-02 | 部署说明 §五 步骤 4（坏提交 → 部署失败 → 线上仍旧版） | 部署后验证 | M08 | ⬜ 待验证（需推送一次含构建错误的提交再 revert，等用户授权） |
@@ -335,7 +335,7 @@
 | # | 事项 | 现状 / 默认口径 | 等谁 | 状态 |
 |---|---|---|---|---|
 | P-01 | 站点素材（C-05）：站点名、作者名、项目清单 | 站点名 / 作者 / 项目先用占位；生产 URL 用 Vercel 默认域名（Vercel 分配后自动生效，也可显式填 `NEXT_PUBLIC_SITE_URL`） | 用户 | ⬜ 待提供 |
-| P-02 | giscus 配置（repo / repoId / category / categoryId） | 未配置时评论区不显示 | 用户（GitHub 侧操作） | ⬜ 待提供 |
+| P-02 | giscus 配置（repo / repoId / category / categoryId） | 4 个变量已配并 Redeploy 生效（`categoryId=DIC_kwDOWokOAM4DO0rg`）；剩「在评论区发一条带正文的评论」完成 AC-13-2 | 用户（GitHub 侧操作） | 🔄 变量已配，待发评论 |
 | P-03 | 无自定义域名时 REQ-BLOG-17 口径 | 方案 A（已选）：改为「Vercel 默认域名 HTTPS」验收 AC-17-1/17-2；自有域名作为后续可选优化 | 用户 | ✅ 已确认（2026-12-31，LTP-001 v1.5 / 工作流台账 P-20261231-01） |
 
 ## 九、变更记录
@@ -347,3 +347,4 @@
 | v1.2 | 2026-12-31 | 规格同步 LTP-001 v1.4：撤除商业相关内容（REQ-BLOG-11 Services / Hire Me、REQ-BLOG-12 文章末尾 CTA 作废）；M05 缩减为 Projects 栏目，规格基线 13 REQ / 32 AC；删除相关路由、配置表、追溯矩阵行（AC-11/12）；V-11/V-12 改为撤除回归断言；新增 D11；实测（`npm test` 25/25 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0）；记录无域名待拍板 P-03 |
 | v1.3 | 2026-12-31 | 规格同步 LTP-001 v1.5：REQ-BLOG-17 改用 Vercel 默认域名 HTTPS 验收（用户确认无自定义域名）；M08 依赖与验证口径改为「Vercel 项目配置」；`data/site.ts` 增加 `VERCEL_PROJECT_PRODUCTION_URL` 兜底 + 单测 TC-M01-06；新增 D12；实测（`npm test` 8 文件 29 用例 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6 · `npm run lint` 0）；P-03 已确认 |
 | v1.4 | 2026-12-31 | 站点已上线 Vercel 默认域名 `blog-beta-ten-2gq7ipyfl6.vercel.app`：线上验证记录入追溯矩阵（AC-14-1 ✅、AC-17-1 ✅），M08 状态 ⬜ → 🔄 进行中；同步 LTP-001 v1.6 的 REQ 现状刷新 |
+| v1.5 | 2026-12-31 | giscus 线上链路打通：4 个 `NEXT_PUBLIC_GISCUS_*` 变量 + `NEXT_PUBLIC_SITE_URL` 已配并 Redeploy（实测前端产物内联 `repo=BellaYeoh/blog`、`repoId=R_kgDOWokOAA`、`category=General`、`categoryId=DIC_kwDOWokOAM4DO0rg`；线上文章页已渲染评论区区块）；仓库 Discussions **#1** 已由 `giscus[bot]` 自动生成（分类 General，`node_id` 与环境变量一致）→ widget → GitHub OAuth → GraphQL 链路验证通过；AC-13-2 仍 ⬜（该讨论 `comments=0`，尚缺一条带正文的用户评论）；P-02 状态 ⬜ → 🔄（变量已配，只差评论正文）；M06 / M08 状态同步 |
