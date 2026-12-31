@@ -1,7 +1,7 @@
 # 部署说明 · BLOG-PLAN-001 · 2026-12-30
 
-> 适用基线：2026-12-31（M01~M07 本机实现与验证已通过：`npm test` 29/29 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6；代码尚未 git init / 无提交，提交号待用户发起提交后回填）
-> 代码仓库与提交：本站点仓 `/Users/bellayeoh/Documents/study/blog`（分支 `main`，提交待用户发起；尚未 git init）
+> 适用基线：2026-12-31（M01~M07 本机实现与验证已通过：`npm test` 29/29 · `npm run build` 0 · `npm run test:site` 15/15 · `npm run test:e2e` 6/6；代码已推送 GitHub `main`，首个提交 `387cb1b`）
+> 代码仓库与提交：GitHub `https://github.com/BellaYeoh/blog.git`（`main` 分支，首个提交 `387cb1b`）；本地 `/Users/bellayeoh/Documents/study/blog` 已 git init 并关联 `origin`
 > 关联：[BLOG-PLAN-001](./BLOG-PLAN-001-M1首版上线.md) · [BLOG-LTP-001 v1.3](../../long-term/001-blog/BLOG-LTP-001-个人博客搭建.md)
 > 角色：Ops 上线准备（M08）；按专家卡边界，以下线上操作均由**用户执行或授权**，Ops 只给步骤与验证口径。
 

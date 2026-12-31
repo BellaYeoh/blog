@@ -8,7 +8,7 @@
 
 | 简称 | 位置 | 分支 | 放什么 |
 |---|---|---|---|
-| 站点仓（博客） | `/Users/bellayeoh/Documents/study/blog`（未 git init，远端待定） | 待建 `main` | Next.js 16.5.3（App Router）+ TypeScript + Tailwind CSS 4 + MDX 博客站点（从零搭建、不用模板）；文章目录 `posts/`（已建，含首发文） |
+| 站点仓（博客） | `/Users/bellayeoh/Documents/study/blog`（远端 `https://github.com/BellaYeoh/blog.git`） | `main` | Next.js 16.5.3（App Router）+ TypeScript + Tailwind CSS 4 + MDX 博客站点（从零搭建、不用模板）；文章目录 `posts/`（已建，含首发文） |
 | 文档区 | `/Users/bellayeoh/Documents/study/blog/docs` | 同上 | 长期计划 `docs/long-term/`、短期计划 `docs/plans/`、两本台账 |
 
 - **代码位置简写**（写进台账与文档时用，相对工作区根）：`docs/` = 文档区 · `posts/` = 文章目录（已建） · `app/` = 页面与路由（已建） · `lib/` = 通用逻辑（已建：`posts.ts` / `mdx.tsx` / `giscus.ts`） · `components/` = 组件（已建） · `data/` = 站点配置数据（已建：`site.ts` / `projects.ts` / `services.ts` / `cta.ts`） · `scripts/` = 集成 / E2E 校验脚本（已建） · `tests/` = 单元与组件测试（已建）
@@ -29,7 +29,7 @@
 
 ## §3 测试环境
 
-工程已初始化（2026-12-31）：Next.js 16.5.3（App Router）+ TypeScript + Tailwind CSS 4 + Vitest 5.1.2 + Playwright 1.66.1。以下命令均已本机实测（2026-12-31）；**基线：工作区尚未 git init / 无代码提交**（本地提交与 push 由用户发起）。
+工程已初始化（2026-12-31）：Next.js 16.5.3（App Router）+ TypeScript + Tailwind CSS 4 + Vitest 5.1.2 + Playwright 1.66.1。以下命令均已本机实测（2026-12-31）；**基线：仓库已 git init 并推送 GitHub `main`（首个提交 `387cb1b`）；后续提交与 push 由用户发起或授权后执行**。
 
 | 层 | 落点 | 框架 | 命令 | 本机能不能跑（2026-12-31 实测） |
 |---|---|---|---|---|
@@ -70,4 +70,5 @@
 | 2026-12-30 | 初版（草建，项目码与目录为提案默认值） | 首次绑定 |
 | 2026-12-30 | 跟随 BLOG-LTP-001 v1.1：文档改名并迁至 `docs/long-term/001-blog/`；范围（含栏目页、无 AI）、部署（账号域名已有）、路线（从零 Next.js + MDX）已由用户确认 | BLOG-LTP-001 v1.1 |
 | 2026-12-30 | 跟随 BLOG-LTP-001 v1.2：去掉吉他/尤克里里专栏与元素（REQ-BLOG-19 作废，编号不回收），视觉方向改为先做好基础壳子、酷炫元素后续评估 | BLOG-LTP-001 v1.2 |
-| 2026-12-31 | 工程已初始化并实测：§1 地图/共享文件/代码位置刷新；§3 测试环境回填真实命令与实测结果（test 29/29 · build 0 · test:site 15/15 · test:e2e 6/6 · lint 0 · dev 200）；基线仍无 git 提交 | BLOG-PLAN-001 v1.1（M01~M07 完成本机验证） |
+| 2026-12-31 | 工程已初始化并实测：§1 地图/共享文件/代码位置刷新；§3 测试环境回填真实命令与实测结果（test 29/29 · build 0 · test:site 15/15 · test:e2e 6/6 · lint 0 · dev 200） | BLOG-PLAN-001 v1.1（M01~M07 完成本机验证） |
+| 2026-12-31 | 用户授权上传代码：`git init` → 提交 `387cb1b` → push `origin main`（`https://github.com/BellaYeoh/blog.git`）；§1 地图与 §3 基线刷新 | 用户「可以上传代码了」 |
